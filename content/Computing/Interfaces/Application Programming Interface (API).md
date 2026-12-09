@@ -37,6 +37,41 @@ These request methods map to [[Create, Read, Update, Delete (CRUD)|CRUD]] operat
 - For example `/users/{userID}` to get a user or `POST /user/{userID}/booking` to create a booking. 
 - If you're returning large results, you'll want to use pagination. 
 
+### Inputs to REST APIs
+#### Path Parameters
+`GET /events/{id}`
+- Specify which resource you're working with
+- Use when you are required to identify the resource
+#### Query Parameters
+`GET /events?city=London&date=2026-01-01`
+- Use when you need to add optional filters, in this case city and date
+- First filter is a `?` and then additional filters are separated by an `&`
+
+
+#### Request Body
+```json
+POST /events
+{
+	title,
+	description,
+	location,
+	date
+}
+```
+- Use when you need to send some data in a structured way
+
+### Outputs from REST APIs (Responses)
+Responses are formatted with two components, the status code and the response body.
+The request `GET /events` will return the response `Event[]` and with a status code.
+#### Status Codes
+`200` -> success
+`201` -> success, created
+`400` -> bad request
+`401` -> not authenticated
+`404` -> not found
+`500` -> server error
+
+
 
 [More](https://cloud.google.com/discover/what-is-rest-api) on REST APIs. 
 
