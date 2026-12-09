@@ -15,3 +15,4 @@ The main question when considering how to model your data is Relational (SQL) or
 ## 6. Sharding
 ## 7. Consistent Hashing
 ## 8. CAP Theorem
+![[CAP Theorem]]
